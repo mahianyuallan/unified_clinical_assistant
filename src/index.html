@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScaleArmy Telehealth AI Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a"></div>
+    <div class="bg-shape bg-shape-b"></div>
+
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Senior Conversational AI & Prompt Engineer Demo</p>
+        <h1>Unified Clinical Assistant (Chat + Voice)</h1>
+        <p class="subtitle">
+          GLP-1 patient support with safety guardrails, escalation logic, and
+          prompt-version comparison.
+        </p>
+      </header>
+
+      <section class="control-grid">
+        <div class="card">
+          <h2>Session Controls</h2>
+          <label for="promptVersion">Prompt Version</label>
+          <select id="promptVersion">
+            <option value="v1">v1 - baseline empathy + safety</option>
+            <option value="v2">v2 - tighter triage + concise responses</option>
+          </select>
+
+          <label for="patientProfile">Patient Scenario</label>
+          <select id="patientProfile">
+            <option value="new-intake">New Intake</option>
+            <option value="side-effects">Side Effects Follow-up</option>
+            <option value="urgent-red-flag">Urgent Red-Flag Case</option>
+          </select>
+
+          <div class="button-row">
+            <button id="loadScenarioBtn">Load Scenario</button>
+            <button id="runEvalBtn">Run Mini Eval</button>
+          </div>
+          <p id="chatModeStatus" class="status">Chat mode: checking backend...</p>
+        </div>
+
+        <div class="card">
+          <h2>Voice Interface</h2>
+          <p class="small">
+            Browser voice stand-in for Retell/Vapi call flow. Supports
+            microphone input and spoken responses.
+          </p>
+          <div class="button-row">
+            <button id="startVoiceBtn">Start Listening</button>
+            <button id="stopVoiceBtn" disabled>Stop Listening</button>
+            <button id="speakLastBtn">Speak Last Reply</button>
+          </div>
+          <p id="voiceStatus" class="status">Voice status: idle</p>
+        </div>
+
+        <div class="card">
+          <h2>Safety Status</h2>
+          <p id="safetyState" class="badge safe">No escalation active</p>
+          <ul id="safetyReasons" class="small list"></ul>
+          <p class="small">
+            Rule: assistant provides educational guidance only and escalates to
+            clinician for red-flag symptoms.
+          </p>
+        </div>
+      </section>
+
+      <section class="chat-panel">
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+        <div class="composer">
+          <textarea
+            id="messageInput"
+            rows="3"
+            placeholder="Type as the patient, e.g. 'I missed my dose and now I feel dizzy'"
+          ></textarea>
+          <button id="sendBtn">Send</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Mini Evaluation Output</h2>
+        <pre id="evalOutput" class="eval-output">No evaluation run yet.</pre>
+      </section>
+
+      <section class="card">
+        <h2>Live Provider Actions (Vapi / Retell)</h2>
+        <p class="small">
+          These actions call backend APIs wired to official provider endpoints.
+        </p>
+
+        <label for="providerAction">Action</label>
+        <select id="providerAction">
+          <option value="vapi-outbound">Vapi: Create Outbound Call</option>
+          <option value="retell-web">Retell: Create Web Call</option>
+          <option value="retell-phone">Retell: Create Phone Call</option>
+        </select>
+
+        <div class="control-grid-two">
+          <div>
+            <label for="assistantIdInput">Assistant ID (Vapi/Retell agent)</label>
+            <input id="assistantIdInput" placeholder="assistant_id or agent_id" />
+          </div>
+          <div>
+            <label for="phoneNumberIdInput">Phone Number ID (Vapi)</label>
+            <input id="phoneNumberIdInput" placeholder="vapi_phone_number_id" />
+          </div>
+          <div>
+            <label for="customerNumberInput">Customer Number (E.164)</label>
+            <input id="customerNumberInput" placeholder="+15551234567" />
+          </div>
+          <div>
+            <label for="fromNumberInput">From Number (Retell)</label>
+            <input id="fromNumberInput" placeholder="+15557654321" />
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button id="runProviderActionBtn">Run Provider Action</button>
+        </div>
+        <pre id="providerOutput" class="eval-output">No provider action run yet.</pre>
+      </section>
+
+      <section class="card">
+        <h2>Webhook Event Monitor</h2>
+        <p class="small">
+          Tracks inbound call events from `/webhook/vapi` and `/webhook/retell`.
+        </p>
+
+        <div class="control-grid-two">
+          <div>
+            <label for="eventProviderFilter">Provider Filter</label>
+            <select id="eventProviderFilter">
+              <option value="">All providers</option>
+              <option value="vapi">Vapi</option>
+              <option value="retell">Retell</option>
+            </select>
+          </div>
+          <div>
+            <label for="eventLimitInput">Event Limit</label>
+            <input id="eventLimitInput" type="number" min="5" max="200" value="20" />
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button id="refreshEventsBtn">Refresh Events</button>
+          <button id="toggleAutoRefreshBtn">Auto Refresh: Off</button>
+          <button id="createMockEventBtn">Create Mock Event</button>
+        </div>
+
+        <p id="webhookStatus" class="status">Webhook status: checking backend...</p>
+        <pre id="eventStatsOutput" class="eval-output">No event stats loaded yet.</pre>
+        <pre id="eventFeedOutput" class="eval-output">No webhook events yet.</pre>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+  </html>
