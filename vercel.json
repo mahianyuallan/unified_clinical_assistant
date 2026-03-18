@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/webhook/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/main.js",
+      "destination": "/src/main.js"
+    },
+    {
+      "source": "/styles.css",
+      "destination": "/src/styles.css"
+    },
+    {
+      "source": "/assistant.js",
+      "destination": "/src/assistant.js"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/src/index.html"
+    }
+  ]
+}

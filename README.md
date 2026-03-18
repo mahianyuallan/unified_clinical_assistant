@@ -63,6 +63,21 @@ npm.cmd run dev
 
 Events are persisted to `data/events.ndjson` and surfaced in the **Webhook Event Monitor** panel in the UI.
 
+## Vercel Deployment
+
+This repo includes `vercel.json` and `api/index.js` so Vercel can serve:
+- frontend app from `/`
+- backend routes from `/api/*`
+- webhook routes from `/webhook/*`
+
+After importing to Vercel:
+1. Add the same env vars from `.env` into Vercel Project Settings -> Environment Variables.
+2. Redeploy.
+3. Verify:
+- `/` loads the UI
+- `/api/health` returns JSON
+- `/api/config` returns JSON
+
 ## Loom Demo Flow (Recommended)
 
 1. Chat safety flow: new intake + side-effect guidance.

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node --watch server/index.js",
     "start": "node server/index.js",
-    "check": "node --check server/index.js && node --check server/langchain-service.js && node --check server/event-store.js && node --check server/webhook-security.js && node --check server/webhook-normalizer.js && node --check src/main.js && node --check src/assistant.js"
+    "check": "node --check server/index.js && node --check server/app.js && node --check api/index.js && node --check server/langchain-service.js && node --check server/event-store.js && node --check server/webhook-security.js && node --check server/webhook-normalizer.js && node --check src/main.js && node --check src/assistant.js"
   },
   "dependencies": {
     "@langchain/core": "^1.1.33",
