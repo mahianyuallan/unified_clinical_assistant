@@ -10,7 +10,7 @@ Live demo: [unified-clinical-assistant.vercel.app](https://unified-clinical-assi
 
 - **One assistant, two channels.** Chat runs through LangChain and OpenAI; voice calls go out through Vapi and Retell adapters behind a common interface.
 - **Deterministic red-flag escalation.** A rule list (chest pain, breathing problems, fainting, suicidal ideation, allergic reactions and others) is checked before any model output, so urgent cases escalate even if the model gets it wrong.
-- **Graceful degradation.** If the model call fails or no API key is set, a rule-based fallback assistant answers with the same guardrails.
+- **Graceful degradation.** With no model API key the server answers from a rule-based assistant with the same guardrails, and the browser falls back to that local assistant if the backend is unreachable.
 - **Webhook security.** Provider webhooks are authenticated by API key header or HMAC signature with timing-safe comparison (Vapi) and by the Retell SDK's signature check.
 - **Event normalisation and observability.** Vapi and Retell payloads are mapped to one event shape, appended to an NDJSON log and shown live with stats in the UI.
 - **Prompt versioning with a small eval.** Two prompt versions are scored on escalation, non-diagnostic wording and empathy across fixed test cases.
