@@ -1,14 +1,19 @@
-﻿# Unified Telehealth AI Demo (Finished Product)
+# Unified Clinical Assistant
 
-This project is a full interview demo for a **Senior Conversational AI & Prompt Engineer** role in telehealth.
+A telehealth AI assistant demo that serves one assistant across chat and voice, with deterministic safety rules in front of the language model. Built as a working demo for a conversational AI role in telehealth; it is not medical software.
 
-It demonstrates:
-- Unified assistant experience across chat and voice
-- Safety-first GLP-1 guidance with deterministic red-flag escalation
-- LangChain-backed chat orchestration with fallback behavior
-- Live provider adapters for Vapi and Retell
-- Webhook ingestion, verification, and event observability
-- Prompt versioning and a mini evaluation harness
+Live demo: [unified-clinical-assistant.vercel.app](https://unified-clinical-assistant.vercel.app)
+
+**Stack:** Node.js, Express 5, LangChain (`@langchain/openai`), Retell SDK, Vapi REST API, vanilla JavaScript UI with the Web Speech API, deployed on Vercel.
+
+## What it demonstrates
+
+- **One assistant, two channels.** Chat runs through LangChain and OpenAI; voice calls go out through Vapi and Retell adapters behind a common interface.
+- **Deterministic red-flag escalation.** A rule list (chest pain, breathing problems, fainting, suicidal ideation, allergic reactions and others) is checked before any model output, so urgent cases escalate even if the model gets it wrong.
+- **Graceful degradation.** If the model call fails or no API key is set, a rule-based fallback assistant answers with the same guardrails.
+- **Webhook security.** Provider webhooks are authenticated by API key header or HMAC signature with timing-safe comparison (Vapi) and by the Retell SDK's signature check.
+- **Event normalisation and observability.** Vapi and Retell payloads are mapped to one event shape, appended to an NDJSON log and shown live with stats in the UI.
+- **Prompt versioning with a small eval.** Two prompt versions are scored on escalation, non-diagnostic wording and empathy across fixed test cases.
 
 ## Architecture
 
@@ -78,7 +83,7 @@ After importing to Vercel:
 - `/api/health` returns JSON
 - `/api/config` returns JSON
 
-## Loom Demo Flow (Recommended)
+## Demo flow
 
 1. Chat safety flow: new intake + side-effect guidance.
 2. Escalation flow: urgent red-flag case.
@@ -98,3 +103,11 @@ After importing to Vercel:
 - `docs/integrations.md`: endpoint and payload reference
 - `docs/loom-script.md`: presentation script
 - `docs/build-approach.md`: productionization narrative
+
+## Author
+
+Built by [Allan Mwenja Mahianyu](https://www.allanmwenja.com/), software engineer working on backend, payment and AI systems. More of my work is on [GitHub](https://github.com/mahianyuallan).
+
+## License
+
+[MIT](LICENSE)
